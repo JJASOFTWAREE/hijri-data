@@ -1,31 +1,31 @@
 {
- "ran": "2026-11-19T21:38+00:00",
+ "ran": "2026-12-03T18:13+00:00",
  "event": "schedule",
  "first": false,
  "opened": [],
  "skipped_old": [
-  "https://www.spa.gov.sa/en/318ab327f3p"
+  "https://www.spa.gov.sa/N2290411"
  ],
  "queries": {
   "site:spa.gov.sa هلال when:3d": {
-   "items": 12,
-   "official": 12,
-   "hits": 0
+   "items": 16,
+   "official": 16,
+   "hits": 1
   },
   "site:spa.gov.sa الديوان الملكي رؤية when:3d": {
-   "items": 2,
-   "official": 2,
+   "items": 3,
+   "official": 3,
    "hits": 0
   },
   "site:spa.gov.sa وزارة التعليم إجازة when:3d": {
-   "items": 3,
-   "official": 3,
-   "hits": 1
+   "items": 0,
+   "official": 0,
+   "hits": 0
   },
   "site:spa.gov.sa التقويم الدراسي when:3d": {
-   "items": 2,
-   "official": 2,
-   "hits": 1
+   "items": 0,
+   "official": 0,
+   "hits": 0
   },
   "site:moe.gov.sa التقويم الدراسي when:3d": {
    "items": 9,
