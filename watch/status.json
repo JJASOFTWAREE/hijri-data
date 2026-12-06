@@ -1,35 +1,53 @@
 {
- "ran": "2026-12-06T10:26+00:00",
- "event": "schedule",
+ "ran": "2026-12-06T20:16+00:00",
+ "event": "push",
  "first": false,
  "opened": [],
- "skipped_old": [
-  "https://www.spa.gov.sa/391679"
- ],
+ "skipped_old": [],
  "queries": {
   "site:spa.gov.sa هلال when:3d": {
-   "items": 31,
-   "official": 31,
+   "items": 43,
+   "official": 43,
    "hits": 1
   },
   "site:spa.gov.sa الديوان الملكي رؤية when:3d": {
-   "items": 3,
-   "official": 3,
+   "items": 5,
+   "official": 5,
    "hits": 1
   },
   "site:spa.gov.sa وزارة التعليم إجازة when:3d": {
-   "items": 2,
-   "official": 2,
-   "hits": 0
+   "items": 1,
+   "official": 1,
+   "hits": 1
   },
   "site:spa.gov.sa التقويم الدراسي when:3d": {
    "items": 3,
    "official": 3,
-   "hits": 0
+   "hits": 1
   },
   "site:moe.gov.sa التقويم الدراسي when:3d": {
-   "items": 9,
-   "official": 9,
+   "items": 10,
+   "official": 10,
+   "hits": 0
+  },
+  "site:spa.gov.sa صرف الرواتب when:3d": {
+   "items": 1,
+   "official": 1,
+   "hits": 0
+  },
+  "site:spa.gov.sa حساب المواطن إيداع when:3d": {
+   "items": 1,
+   "official": 1,
+   "hits": 0
+  },
+  "site:spa.gov.sa الضمان الاجتماعي المطور صرف when:3d": {
+   "items": 1,
+   "official": 1,
+   "hits": 0
+  },
+  "site:spa.gov.sa المعاشات التقاعدية صرف when:3d": {
+   "items": 0,
+   "official": 0,
    "hits": 0
   }
  }
