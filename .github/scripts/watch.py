@@ -1,6 +1,6 @@
-"""Watches official Saudi news for changes to the moon sighting or the school calendar, and opens an issue for the owner.
+"""Watches official Saudi news for changes to the moon sighting, the school calendar or the paydays, and opens an issue for the owner.
 
-It only reads public headlines and never edits sighting.json or school.json: publishing waits for the owner.
+It only reads public headlines and never edits sighting.json, school.json or paydays.json: publishing waits for the owner.
 Standard library only, so the workflow needs no installs.
 """
 import html, json, os, re, sys, time, urllib.parse, urllib.request
@@ -11,13 +11,17 @@ QUERIES = {
     'sighting': ['site:spa.gov.sa هلال when:3d', 'site:spa.gov.sa الديوان الملكي رؤية when:3d'],
     'school': ['site:spa.gov.sa وزارة التعليم إجازة when:3d', 'site:spa.gov.sa التقويم الدراسي when:3d',
                'site:moe.gov.sa التقويم الدراسي when:3d'],
+    'paydays': ['site:spa.gov.sa صرف الرواتب when:3d', 'site:spa.gov.sa حساب المواطن إيداع when:3d',
+                'site:spa.gov.sa الضمان الاجتماعي المطور صرف when:3d', 'site:spa.gov.sa المعاشات التقاعدية صرف when:3d'],
 }
-LABELS = {'sighting': 'رؤية الهلال', 'school': 'التقويم الدراسي'}
+LABELS = {'sighting': 'رؤية الهلال', 'school': 'التقويم الدراسي', 'paydays': 'مواعيد الصرف'}
 OWNER = 'JJASOFTWAREE'
 STATE = 'watch/seen.json'
 STATUS = 'watch/status.json'
 TRIAL = 'watch/trial.json'
 FAILS = 'watch/fails.json'
+# Topics already learned; a topic added later learns what is already out there on its first run, as the first run did.
+KINDS = 'watch/kinds.json'
 ATTEMPTS, PAUSE = 3, 15
 # The news search re-indexes old ministry pages as new; an article whose own date is older than this is skipped.
 STALE_DAYS = 45
@@ -30,6 +34,9 @@ RESULT = ('ثبوت', 'المكمل', 'غرة', 'أول أيام', 'يوم عي�
 SUBJECT = ('إجازة', 'الإجازة', 'التقويم الدراسي', 'العام الدراسي', 'الفصل الدراسي', 'الدراسة', 'عودة الطلاب')
 CHANGE = ('تمديد', 'تمدد', 'تقديم', 'تقدم', 'تبكير', 'تأجيل', 'تؤجل', 'تعديل', 'تعدل', 'إضافة', 'إضافي', 'اعتماد', 'تعتمد',
           'يعتمد', 'إقرار', 'تقر', 'يقر', 'يوجه', 'توجه', 'تعلن', 'موعد', 'يوافق', 'موافقة', 'الجديد', 'يشتمل')
+# Paydays: the salary, حساب المواطن, the pensions and الضمان, paid early (an Eid), on a new day, or a day announced.
+PAY = ('رواتب', 'الرواتب', 'حساب المواطن', 'الضمان', 'المعاشات', 'معاشات', 'التقاعد', 'المتقاعدين')
+PAID = ('صرف', 'إيداع', 'يودع', 'تودع', 'إيداعها', 'موعد', 'تقديم', 'تبكير', 'تأجيل', 'الدفعة', 'دفعة')
 
 
 def plain(text):
@@ -38,11 +45,13 @@ def plain(text):
 
 
 def relevant(kind, title):
-    """Headlines that can change the data: a court sighting result, or a school calendar or break decision.
+    """Headlines that can change the data: a court sighting result, a school calendar or break decision, or a payday.
     A call to look for the moon («تدعو إلى تحري») changes nothing yet."""
     t = plain(title)
     if kind == 'sighting':
         return 'تحري' not in t and (('هلال' in t and 'ثبوت' in t) or (any(w in t for w in COURT) and any(w in t for w in RESULT)))
+    if kind == 'paydays':
+        return any(w in t for w in PAY) and any(w in t for w in PAID)
     return any(w in t for w in SUBJECT) and any(w in t for w in CHANGE)
 
 
@@ -159,7 +168,10 @@ def main():
     known = set(seen)
     status, opened, skipped, changed = {}, [], [], first
     now = datetime.now(timezone.utc)
+    # Before the topics were recorded, the watcher knew these two.
+    learned = set(json.load(open(KINDS, encoding='utf-8'))) if os.path.exists(KINDS) else {'sighting', 'school'}
     for kind, queries in QUERIES.items():
+        new_kind = kind not in learned
         for query in queries:
             try:
                 items = fetch(query)
@@ -172,8 +184,8 @@ def main():
                 if item['id'] in known:
                     continue
                 known.add(item['id']); seen.append(item['id']); changed = True
-                # The first run only learns what is already out there.
-                if first:
+                # The first run, and a new topic's first run, only learn what is already out there.
+                if first or new_kind:
                     continue
                 if article_check(item, now):
                     skipped.append(item.get('article') or item['link'])
@@ -186,6 +198,8 @@ def main():
             known.add(trial['id']); seen.append(trial['id']); changed = True
             opened.append(open_issue({'host': 'spa.gov.sa', 'date': datetime.now(timezone.utc).strftime('%a, %d %b %Y %H:%M GMT'), **trial},
                                      trial['kind'], trial=True))
+    if not os.path.exists(KINDS) or set(json.load(open(KINDS, encoding='utf-8'))) != set(QUERIES):
+        json.dump(sorted(QUERIES), open(KINDS, 'w', encoding='utf-8'))
     if changed:
         json.dump(seen[-500:], open(STATE, 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
     # The status file is the run's report; it is written when something happened, on a push, and once a month
