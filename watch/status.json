@@ -1,15 +1,15 @@
 {
- "ran": "2026-12-07T01:52+00:00",
+ "ran": "2026-12-08T02:04+00:00",
  "event": "schedule",
  "first": false,
  "opened": [],
  "skipped_old": [
-  "https://www.spa.gov.sa/N2283329"
+  "https://www.spa.gov.sa/2354886"
  ],
  "queries": {
   "site:spa.gov.sa هلال when:3d": {
-   "items": 40,
-   "official": 40,
+   "items": 45,
+   "official": 45,
    "hits": 1
   },
   "site:spa.gov.sa الديوان الملكي رؤية when:3d": {
@@ -23,13 +23,13 @@
    "hits": 1
   },
   "site:spa.gov.sa التقويم الدراسي when:3d": {
-   "items": 3,
-   "official": 3,
+   "items": 2,
+   "official": 2,
    "hits": 1
   },
   "site:moe.gov.sa التقويم الدراسي when:3d": {
-   "items": 8,
-   "official": 8,
+   "items": 3,
+   "official": 3,
    "hits": 0
   },
   "site:spa.gov.sa صرف الرواتب when:3d": {
@@ -38,8 +38,8 @@
    "hits": 0
   },
   "site:spa.gov.sa حساب المواطن إيداع when:3d": {
-   "items": 2,
-   "official": 2,
+   "items": 1,
+   "official": 1,
    "hits": 1
   },
   "site:spa.gov.sa الضمان الاجتماعي المطور صرف when:3d": {
